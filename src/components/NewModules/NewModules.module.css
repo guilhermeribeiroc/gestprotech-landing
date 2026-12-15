@@ -4,7 +4,7 @@
 .header { text-align: center; max-width: 760px; margin: 0 auto 70px; }
 .newBadge { display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px; border-radius: 999px; background: var(--bf-500); color: var(--bf-ink); font-size: 0.76rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
 .title { margin-top: 20px; font-family: var(--font-heading); font-weight: 800; font-size: clamp(2rem, 4.6vw, 3.3rem); line-height: 1.08; letter-spacing: -0.03em; color: var(--text-bright); }
-.title em, .h3 em { font-family: var(--font-display); font-weight: 600; font-style: italic; color: var(--bf-500); letter-spacing: 0; font-size: 1.1em; }
+.title em, .h3 em { font-family: var(--font-display); font-weight: 600; font-style: italic; color: var(--bf-400); letter-spacing: 0; font-size: 1.1em; }
 .description { margin-top: 18px; font-size: 1.08rem; color: var(--text-secondary); }
 
 .block { display: grid; grid-template-columns: 0.9fr 1.25fr; gap: 56px; align-items: center; margin-bottom: 110px; }
@@ -26,13 +26,13 @@
 
 .bullets { margin-top: 24px; list-style: none; display: flex; flex-direction: column; gap: 12px; }
 .bullets li { display: flex; align-items: flex-start; gap: 12px; font-size: 0.99rem; line-height: 1.45; color: var(--text-bright); }
-.bullets svg { flex-shrink: 0; margin-top: 1px; color: var(--bf-500); }
+.bullets svg { flex-shrink: 0; margin-top: 1px; color: var(--bf-400); }
 
-.cta { margin-top: 30px; display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 24px; border-radius: 12px; background: var(--btn-bg); color: var(--bf-ink); font-weight: 700; text-decoration: none; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4); transition: transform 0.2s var(--ease-out), background 0.2s; }
+.cta { margin-top: 30px; display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 24px; border-radius: 12px; background: var(--btn-bg); color: var(--btn-ink); font-weight: 700; text-decoration: none; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4); transition: transform 0.2s var(--ease-out), background 0.2s; }
 .cta:hover { background: var(--btn-bg-hover); transform: translateY(-1px); }
 
 .visual { position: relative; min-width: 0; }
-.glow { position: absolute; inset: 8% -4% -6%; background: radial-gradient(ellipse at center, rgba(255, 214, 10, 0.16), transparent 68%); filter: blur(40px); pointer-events: none; }
+.glow { position: absolute; inset: 8% -4% -6%; background: radial-gradient(ellipse at center, rgba(30, 140, 170, 0.11), transparent 68%); filter: blur(40px); pointer-events: none; }
 .visual > :global(div:last-child) { position: relative; }
 
 @media (max-width: 1000px) {

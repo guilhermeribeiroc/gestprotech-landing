@@ -6,7 +6,7 @@
   height: var(--promo-height);
   z-index: 110;
   /* mesmo fundo escuro da página, com uma linha de destaque embaixo */
-  background: linear-gradient(90deg, #0a1018 0%, #101a2b 50%, #0a1018 100%);
+  background: linear-gradient(90deg, #07202c 0%, #0a2e3f 50%, #07202c 100%);
   border-bottom: 1px solid var(--bf-border);
   box-shadow: 0 6px 28px -10px var(--bf-glow);
   overflow: hidden;
@@ -35,12 +35,12 @@
 }
 
 .tagBf {
-  background: var(--bf-500);
-  color: var(--bf-ink);
+  background: var(--xmas-red);
+  color: var(--btn-ink);
   padding: 3px 10px;
   border-radius: 6px;
   letter-spacing: 0.12em;
 }
 
-.highlight { font-weight: 800; color: var(--bf-500); }
+.highlight { font-weight: 800; color: var(--bf-400); }
 .dot { color: var(--cyan-400); font-size: 0.7rem; }

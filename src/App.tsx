@@ -12,7 +12,6 @@ import BackgroundVideo from './components/BackgroundVideo/BackgroundVideo';
 import PromoBar from './components/PromoBar/PromoBar';
 import Navbar from './components/Navbar/Navbar';
 import Hero from './components/Hero/Hero';
-import TapeBand from './components/TapeBand/TapeBand';
 import Stats from './components/Stats/Stats';
 import NewModules from './components/NewModules/NewModules';
 import Features from './components/Features/Features';
@@ -89,8 +88,6 @@ function App() {
         {/* Painel Hero,Headline e mockup */}
         <Hero />
         
-        {/* Fitas cruzadas de Black Friday */}
-        <TapeBand />
 
         {/* Métricas que contam progressivamente */}
         <Stats />

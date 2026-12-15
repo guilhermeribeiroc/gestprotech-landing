@@ -1,4 +1,4 @@
-/* Design Tokens — GestProTech · Black Friday (preto + amarelo neon + ciano da marca) */
+/* Design Tokens — GestProTech · fundo branco, azul-petróleo da logo e do sistema */
 
 :root {
   /* Typography */
@@ -6,44 +6,55 @@
   --font-heading: 'Bricolage Grotesque', 'DM Sans', system-ui, sans-serif;
   --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
 
-  /* Surfaces */
-  --bg-void: #05080f;
-  --bg-surface: #0a1018;
-  --bg-card: #0f1724;
-  --bg-card-hover: #131d2e;
-  --line: rgba(255, 255, 255, 0.08);
-  --line-strong: rgba(255, 255, 255, 0.16);
+  /* Superfícies */
+  --bg-void: #f9fbfc;
+  --bg-surface: #f0f5f8;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f6fafc;
+  --surface-1: #ffffff;
+  --surface-2: #f0f5f8;
+  --line: rgba(12, 34, 48, 0.1);
+  --line-strong: rgba(12, 34, 48, 0.2);
 
-  /* Text (all >= 4.5:1 on --bg-void) */
-  --text-bright: #f4f7fb;
-  --text-secondary: #b3bfd0;
-  --text-muted: #8a98ad;
+  /* Texto (tinta azul-marinho) */
+  --text-bright: #0c2230;
+  --text-secondary: #3d5160;
+  --text-muted: #5b6b78;
 
-  /* Black Friday — amarelo neon + preto */
-  --bf-300: #fff08a;
-  --bf-400: #ffe14d;
-  --bf-500: #ffd60a;
-  --bf-600: #f5c400;
-  --bf-ink: #0a0800;
-  /* botões de ação: dourado suave, menos saturado que o amarelo de destaque */
-  --btn-bg: #e9c547;
-  --btn-bg-hover: #f1d36c;
-  --bf-glow: rgba(255, 214, 10, 0.45);
-  --bf-dim: rgba(255, 214, 10, 0.1);
-  --bf-border: rgba(255, 214, 10, 0.34);
+  /* Destaque: azul-petróleo da logo. --bf-500 é preenchimento claro; --bf-400 é a cor de texto */
+  --bf-300: #0e6a8a;
+  --bf-400: #0e6a8a;
+  --bf-500: #9bd8e6;
+  --bf-600: #4fb3cc;
+  --bf-ink: #06222e;
+  --bf-glow: rgba(66, 193, 212, 0.3);
+  --bf-dim: rgba(14, 116, 144, 0.08);
+  --bf-border: rgba(14, 116, 144, 0.28);
 
-  /* Brand — glacial cyan (logo) */
-  --cyan-300: #7fe0ee;
-  --cyan-400: #42c1d4;
-  --cyan-500: #2dafc5;
-  --cyan-600: #0e7490;
-  --cyan-dim: rgba(66, 193, 212, 0.1);
-  --cyan-border: rgba(66, 193, 212, 0.3);
+  /* Botão principal: azul do sistema */
+  --btn-bg: #0e5a78;
+  --btn-bg-hover: #0a4760;
+  --btn-ink: #ffffff;
+  --xmas-red: #0e5a78;
+  --xmas-red-soft: #7fd0e2;
+  --xmas-red-dim: rgba(14, 116, 144, 0.1);
+  --xmas-red-border: rgba(14, 116, 144, 0.3);
+
+  /* Azul-marinho (blocos escuros) e petróleo (ícones e detalhes) */
+  --pine-900: #07202c;
+  --pine-800: #0a2e3f;
+  --pine-700: #0e3d54;
+  --cyan-300: #0e7490;
+  --cyan-400: #1593b3;
+  --cyan-500: #0e7490;
+  --cyan-600: #0e5a78;
+  --cyan-dim: rgba(14, 116, 144, 0.08);
+  --cyan-border: rgba(14, 116, 144, 0.25);
 
   /* Status */
   --green: #25d366;
-  --red: #ff6b6b;
-  --amber: #fbbf24;
+  --red: #d64545;
+  --amber: #b7791f;
 
   /* Radii / motion */
   --radius-sm: 10px;

@@ -2,12 +2,12 @@ import React, { useRef } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import {
-  Rocket, Play, ShieldCheck, Newspaper, CalendarCheck, Flame,
+  Rocket, Play, ShieldCheck, Newspaper, CalendarCheck, Snowflake,
   AlarmClock, Wallet, Calculator, Mail, Calendar,
 } from 'lucide-react';
 import Countdown from '../Countdown/Countdown';
 import {
-  REGISTER_URL, WHATSAPP_URL, PLAN_ANNUAL, PRICE_LIST, PRICE_UNDER, SLOTS, PROMO_END_LABEL, DISCOUNT_PERCENT,
+  REGISTER_URL, WHATSAPP_URL, OFFER, PRICE_FIRST, PRICE_NEXT, PRICE_LIST, PROMO_END_LABEL, DISCOUNT_PERCENT,
 } from '../../config/promo';
 import styles from './Hero.module.css';
 
@@ -27,9 +27,10 @@ const CHIPS = [
   { id: 'mail', icon: Mail, tone: 'amber', title: 'E-mail exclusivo criado', sub: 'Vinculado à ficha do cliente', pos: 'p6' },
 ] as const;
 
-const EMBERS = Array.from({ length: 18 }, (_, i) => i);
+const TITLE_WORDS = ['NATAL'];
 
-const BF_WORDS = ['BLACK', 'FRIDAY'];
+const FIRST_WHOLE = String(Math.floor(OFFER.first / 100));
+const FIRST_CENTS = `,${String(OFFER.first % 100).padStart(2, '0')}`;
 
 const Hero: React.FC = () => {
   const ref = useRef<HTMLElement>(null);
@@ -45,7 +46,7 @@ const Hero: React.FC = () => {
 
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
-      // 1. selo + título: letras caem com "impacto" e o título pisca como neon
+      // 1. selo + título: letras caem com "impacto" e o ouro brilha
       tl.from(`.${styles.eyebrow}`, { opacity: 0, y: -16, duration: 0.6 })
         .from(letters, {
           yPercent: 130,
@@ -127,37 +128,23 @@ const Hero: React.FC = () => {
 
   return (
     <section ref={ref} id="top" className={styles.hero}>
-      {/* brasas subindo */}
-      <div className={styles.embers} aria-hidden="true">
-        {EMBERS.map((i) => (
-          <span
-            key={i}
-            style={{
-              left: `${(i * 37) % 100}%`,
-              animationDelay: `${(i % 7) * 0.9}s`,
-              animationDuration: `${6 + (i % 5) * 1.6}s`,
-              width: `${3 + (i % 3) * 2}px`,
-              height: `${3 + (i % 3) * 2}px`,
-            }}
-          />
-        ))}
-      </div>
 
       <div className={styles.container}>
         <div className={styles.eyebrow}>
-          <Flame size={14} aria-hidden="true" /> Ofertas de Black Friday até {PROMO_END_LABEL}
+          <Snowflake size={14} aria-hidden="true" /> Oferta de Natal até {PROMO_END_LABEL}
         </div>
 
         <h1 className={styles.title}>
-          <span className={styles.bfTitle} aria-label="Black Friday">
+          <span className={styles.kickerLine}>Especial de</span>
+          <span className={styles.bfTitle} aria-label="Natal">
             <span className={styles.bfFlash} aria-hidden="true" />
-            {BF_WORDS.map((word, w) => (
+            {TITLE_WORDS.map((word, w) => (
               <span key={word} className={styles.word} aria-hidden="true">
                 {word.split('').map((ch, i) => (
                   <span
                     key={i}
                     className={styles.letter}
-                    style={{ animationDelay: `${(w * 5 + i) * 0.13 + 2.4}s` }}
+                    style={{ animationDelay: `${(w * 5 + i) * 0.16 + 2.4}s` }}
                   >
                     {ch}
                   </span>
@@ -172,7 +159,7 @@ const Hero: React.FC = () => {
         </h1>
 
         <div className={styles.countdownWrap}>
-          <span className={styles.countdownLabel}>A oferta acaba em</span>
+          <span className={styles.countdownLabel}>A oferta de Natal acaba em</span>
           <Countdown />
         </div>
 
@@ -183,8 +170,8 @@ const Hero: React.FC = () => {
         <div className={styles.offer}>
           <span className={styles.offerTag}>-{DISCOUNT_PERCENT}%</span>
           <span>
-            <strong>Por menos de {PRICE_UNDER}/mês</strong>
-            <small>Anual: {PLAN_ANNUAL.installments?.count}x de {PLAN_ANNUAL.installments?.value} ou {PLAN_ANNUAL.cash.full} à vista</small>
+            <strong>1ª mensalidade por {PRICE_FIRST}</strong>
+            <small>de {PRICE_LIST} · depois {PRICE_NEXT}/mês · só até {PROMO_END_LABEL}</small>
           </span>
         </div>
 
@@ -209,22 +196,19 @@ const Hero: React.FC = () => {
         {/* Palco: ticket de oferta + cartões flutuando */}
         <div ref={stageRef} className={styles.stage} aria-hidden="true">
           <span className={styles.ring} />
-          <span className={`${styles.ring} ${styles.ring2}`} />
-          <span className={`${styles.ring} ${styles.ring3}`} />
 
           <div className={styles.ticketWrap}>
             <div className={styles.ticket}>
               <div className={styles.stub}>
-                <span>BLACK FRIDAY</span>
+                <span>FELIZ NATAL</span>
               </div>
               <div className={styles.ticketMain}>
-                <span className={styles.tkSmall}>Menos de {PRICE_UNDER}/mês</span>
+                <span className={styles.tkSmall}>1ª mensalidade</span>
                 <div className={styles.tkPrice}>
-                  <small>R$</small><b>{PLAN_ANNUAL.equivWhole}</b><i>{PLAN_ANNUAL.equivCents}/mês</i>
+                  <small>R$</small><b>{FIRST_WHOLE}</b><i>{FIRST_CENTS}</i>
                 </div>
-                <span className={styles.tkOld}>de <s>{PRICE_LIST.full}</s>/mês · {PLAN_ANNUAL.installments?.count}x ou {PLAN_ANNUAL.cash.full} à vista</span>
-                <div className={styles.barcode} />
-                <span className={styles.tkValid}>Até {PROMO_END_LABEL} · {SLOTS} vagas · 7 dias grátis</span>
+                <span className={styles.tkOld}>de <s>{PRICE_LIST}</s> · depois {PRICE_NEXT}/mês</span>
+                <span className={styles.tkValid}>Válido até {PROMO_END_LABEL} · 7 dias grátis</span>
               </div>
               <span className={styles.stamp}>-{DISCOUNT_PERCENT}%</span>
             </div>
@@ -234,7 +218,7 @@ const Hero: React.FC = () => {
             {CHIPS.map((c) => {
               const Icon = c.icon;
               return (
-                <div key={c.id} className={`${styles.chip} ${styles[c.pos]} ${styles[`tone_${c.tone}`]}`}>
+                <div key={c.id} className={`${styles.chip} ${styles[c.pos]}`}>
                   <span className={styles.chipIcon}><Icon size={18} /></span>
                   <span className={styles.chipText}>
                     <strong>{c.title}</strong>

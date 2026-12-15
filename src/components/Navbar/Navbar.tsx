@@ -17,7 +17,7 @@ const Navbar: React.FC = () => {
     <header className={`${styles.navbar} ${isScrolled ? styles.scrolled : ''}`}>
       <nav className={styles.container} aria-label="Principal">
         <a href="#top" className={styles.brand}>
-          <img src="/LOGOGEST.png" alt="" className={styles.logo} />
+          <img src="/logo-g.png" alt="" className={styles.logo} />
           <span className={styles.brandName}>GestProTech</span>
         </a>
 
@@ -30,8 +30,8 @@ const Navbar: React.FC = () => {
         </div>
 
         <a href={REGISTER_URL} className={styles.ctaBtn}>
-          <span className={styles.ctaLong}>Garantir Black Friday</span>
-          <span className={styles.ctaShort}>Black Friday</span>
+          <span className={styles.ctaLong}>Garantir oferta de Natal</span>
+          <span className={styles.ctaShort}>Oferta</span>
           <ArrowRight size={16} aria-hidden="true" />
         </a>
       </nav>

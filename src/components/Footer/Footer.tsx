@@ -10,13 +10,13 @@ const WhatsAppIcon = () => (
 
 const Footer: React.FC = () => {
   return (
-    <footer id="contato" className={styles.footerSection}>
+    <footer id="contato" className={`${styles.footerSection} on-dark`}>
       <div className={styles.container}>
         <div className={styles.grid}>
           {/* Coluna 1: Brand */}
           <div className={styles.brandCol} data-reveal="up">
             <div className={styles.logoRow}>
-              <img src="/LOGOGEST.png" alt="" className={styles.logoImg} />
+              <img src="/logo-g.png" alt="" className={styles.logoImg} />
               <span className={styles.brandName}>GestProTech</span>
             </div>
             <p className={styles.brandDesc}>
@@ -40,7 +40,7 @@ const Footer: React.FC = () => {
             <ul className={styles.linksList}>
               <li><a href="#features" className={styles.linkItem}>Funcionalidades</a></li>
               <li><a href="#demo" className={styles.linkItem}>Ver o Sistema</a></li>
-              <li><a href="#preco" className={styles.linkItem}>Oferta Black Friday</a></li>
+              <li><a href="#preco" className={styles.linkItem}>Oferta de Natal</a></li>
               <li>
                 <a 
                   href="https://gestprotech.com.br/registrar/" 

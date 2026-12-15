@@ -1,8 +1,8 @@
-.section { padding: 100px 20px; background: linear-gradient(180deg, transparent, rgba(66, 193, 212, 0.04) 50%, transparent); }
+.section { padding: 100px 20px; background: linear-gradient(180deg, transparent, rgba(14, 116, 144, 0.05) 50%, transparent); }
 .container { max-width: var(--container); margin: 0 auto; }
 
 .header { text-align: center; max-width: 720px; margin: 0 auto 52px; }
-.tagline { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--bf-500); margin-bottom: 14px; }
+.tagline { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--bf-400); margin-bottom: 14px; }
 .title { font-family: var(--font-heading); font-weight: 800; font-size: clamp(2rem, 4.6vw, 3.3rem); line-height: 1.08; letter-spacing: -0.03em; color: var(--text-bright); }
 .title em { font-family: var(--font-display); font-weight: 600; font-style: italic; color: var(--cyan-300); letter-spacing: 0; font-size: 1.1em; }
 .description { margin-top: 18px; font-size: 1.05rem; color: var(--text-secondary); }
@@ -21,25 +21,25 @@
   padding: 12px 14px;
   text-align: left;
   color: inherit;
-  background: rgba(255, 255, 255, 0.025);
+  background: var(--surface-1);
   border: 1px solid var(--line);
   border-radius: 14px;
   overflow: hidden;
   transition: background 0.25s, border-color 0.25s, transform 0.25s var(--ease-out);
 }
-.tabBtn:hover { background: rgba(255, 255, 255, 0.05); border-color: var(--line-strong); }
-.tabBtnActive { background: rgba(255, 214, 10, 0.07); border-color: var(--bf-border); }
-.tabBtnActive:hover { background: rgba(255, 214, 10, 0.09); }
+.tabBtn:hover { background: var(--surface-1); border-color: var(--line-strong); }
+.tabBtnActive { background: rgba(30, 140, 170, 0.11); border-color: var(--bf-border); }
+.tabBtnActive:hover { background: rgba(30, 140, 170, 0.14); }
 
 .tabIcon { width: 40px; height: 40px; flex-shrink: 0; display: grid; place-items: center; border-radius: 11px; background: var(--cyan-dim); border: 1px solid var(--cyan-border); color: var(--cyan-300); }
-.tabIconHot { background: var(--bf-dim); border-color: var(--bf-border); color: var(--bf-500); }
+.tabIconHot { background: var(--bf-dim); border-color: var(--bf-border); color: var(--bf-400); }
 .tabBtnActive .tabIcon { background: var(--bf-500); border-color: var(--bf-500); color: var(--bf-ink); }
 
 .tabText { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .tTitle { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.97rem; color: var(--text-bright); }
 .tDesc { font-size: 0.82rem; color: var(--text-muted); line-height: 1.35; }
 .newTag { font-size: 0.62rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 7px; border-radius: 6px; background: var(--bf-500); color: var(--bf-ink); }
-.freeTag { font-size: 0.62rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 7px; border-radius: 6px; background: var(--green); color: #05260f; }
+.freeTag { font-size: 0.62rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 7px; border-radius: 6px; background: var(--green); color: #ffffff; }
 
 .tabProgress {
   position: absolute;

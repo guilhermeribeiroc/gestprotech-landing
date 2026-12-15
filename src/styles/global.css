@@ -12,7 +12,7 @@ html {
   overflow-x: hidden;
   background-color: var(--bg-void);
   font-family: var(--font-sans);
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
@@ -51,8 +51,28 @@ html.lenis body { height: auto; }
 /* ── SCROLLBAR ── */
 ::-webkit-scrollbar { width: 8px; }
 ::-webkit-scrollbar-track { background: var(--bg-void); }
-::-webkit-scrollbar-thumb { background: #243247; border-radius: 4px; }
+::-webkit-scrollbar-thumb { background: #c3d0d8; border-radius: 4px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--bf-600); }
+
+/* Blocos escuros (faixa de promoção, ticket, cartão de preço, CTA final, rodapé):
+   redefinem os tokens para que o conteúdo de dentro continue legível. */
+.on-dark {
+  --text-bright: #f4f8fa;
+  --text-secondary: #bfd0d9;
+  --text-muted: #8fa5b2;
+  --line: rgba(255, 255, 255, 0.1);
+  --line-strong: rgba(255, 255, 255, 0.2);
+  --surface-1: rgba(255, 255, 255, 0.06);
+  --surface-2: rgba(255, 255, 255, 0.1);
+  --bf-400: #8fdcec;
+  --bf-border: rgba(143, 220, 236, 0.35);
+  --bf-dim: rgba(143, 220, 236, 0.12);
+  --cyan-300: #8fdcec;
+  --cyan-400: #5cc6dc;
+  --cyan-dim: rgba(92, 198, 220, 0.12);
+  --cyan-border: rgba(92, 198, 220, 0.3);
+  color: var(--text-secondary);
+}
 
 /* Texto só para leitores de tela */
 .sr-only {

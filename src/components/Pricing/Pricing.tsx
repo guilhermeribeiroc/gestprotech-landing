@@ -1,8 +1,9 @@
-import React from 'react';
-import { CheckCircle2, Rocket, Flame, Lock, Users, Gift } from 'lucide-react';
+import React, { useState } from 'react';
+import { CheckCircle2, Rocket, Snowflake, ArrowRight } from 'lucide-react';
 import Countdown from '../Countdown/Countdown';
 import {
-  REGISTER_URL, PLANS, PRICE_LIST, PRICE_MONTHLY, PRICE_UNDER, PROMO_END_LABEL, SLOTS, LOCK_HOURS, TRIAL_DAYS,
+  REGISTER_URL, WHATSAPP_URL, PERIODS, OFFER, PRICE_FIRST, PRICE_NEXT, PRICE_LIST, DISCOUNT_PERCENT,
+  PROMO_END_LABEL, TRIAL_DAYS, brl, quote,
 } from '../../config/promo';
 import styles from './Pricing.module.css';
 
@@ -19,111 +20,124 @@ const BENEFITS = [
   { text: 'Modo Imobiliário incluso', bold: true },
 ];
 
+const FIRST_WHOLE = String(Math.floor(OFFER.first / 100));
+const FIRST_CENTS = `,${String(OFFER.first % 100).padStart(2, '0')}`;
+
 const Pricing: React.FC = () => {
+  const [months, setMonths] = useState(12);
+  const period = PERIODS.find((p) => p.months === months) ?? PERIODS[PERIODS.length - 1];
+  const q = quote(months);
+  const hasCash = months > 1;
+
   return (
     <section id="preco" className={styles.section}>
       <div className={styles.container}>
         <div className={styles.header} data-reveal="up">
-          <p className={styles.tagline}>Oferta de Black Friday</p>
+          <p className={styles.tagline}><Snowflake size={14} aria-hidden="true" /> Oferta de Natal</p>
           <h2 className={styles.title}>
-            Escolha seu plano.<br />Por <em>menos de {PRICE_UNDER}</em> ao mês.
+            Escolha o período.<br /><em>Pague menos</em> neste Natal.
           </h2>
           <p className={styles.description}>
-            Preço de Black Friday no anual à vista, com todos os módulos liberados desde o primeiro dia e sem taxa de adesão.
+            Um plano completo, com todos os módulos liberados desde o primeiro dia e sem taxa de adesão.
             Comece com {TRIAL_DAYS} dias grátis.
           </p>
         </div>
 
-        <div className={styles.urgency} data-reveal="up" data-reveal-delay={0.1}>
-          <div className={styles.urgencyTimer}>
-            <span>A oferta acaba em</span>
-            <Countdown size="compact" />
-          </div>
-          <ul className={styles.rules}>
-            <li><Users size={16} aria-hidden="true" /> <span><strong>{SLOTS} vagas</strong> para clientes novos</span></li>
-            <li><Lock size={16} aria-hidden="true" /> <span>Preço travado por <strong>{LOCK_HOURS} horas</strong> ao reservar</span></li>
-          </ul>
+        <div className={styles.timerRow} data-reveal="up" data-reveal-delay={0.1}>
+          <span>A oferta acaba em</span>
+          <Countdown size="compact" />
+          <span className={styles.until}>Válida até {PROMO_END_LABEL}</span>
         </div>
 
-        <div className={styles.plans}>
-          {PLANS.map((p, i) => (
-            <article
-              key={p.id}
-              className={`${styles.plan} ${p.featured ? styles.featured : ''}`}
-              data-reveal="up"
-              data-reveal-delay={0.15 + i * 0.12}
-            >
-              {p.featured && <div className={styles.glow} aria-hidden="true" />}
-              <div className={styles.planTop}>
-                <h3 className={styles.planName}>Plano {p.name}</h3>
-                {p.featured
-                  ? <span className={styles.badge}><Flame size={13} aria-hidden="true" /> Melhor oferta</span>
-                  : <span className={styles.badgeSoft}>Black Friday</span>}
-              </div>
-
-              <div className={styles.option}>
-                <span className={styles.optLabel}>À vista · pagamento único</span>
-                <div className={styles.oldRow}>
-                  <s className={styles.old}>{PRICE_LIST.full}/mês</s>
-                  <span className={styles.off}>-{p.off}%</span>
-                </div>
-                <div className={styles.priceRow}>
-                  <span className={styles.currency}>R$</span>
-                  <span className={styles.amount}>{p.equivWhole}</span>
-                  {p.equivCents && <span className={styles.cents}>{p.equivCents}</span>}
-                  <span className={styles.per}>/mês</span>
-                </div>
-                {p.underHundred && <span className={styles.under}>Menos de {PRICE_UNDER} por mês</span>}
-                <p className={styles.equiv}>Total de <strong>{p.cash.full}</strong> à vista (Pix, boleto ou cartão)</p>
-              </div>
-
-              {p.installments ? (
-                <>
-                  <div className={styles.or}><span>ou</span></div>
-                  <div className={styles.option}>
-                    <span className={styles.optLabel}>
-                      Parcelado no Pix ou boleto · fidelidade de {p.installments.lockMonths} meses
-                    </span>
-                    <div className={styles.monthlyRow}>
-                      <span className={styles.mAmount}>{p.installments.count}x</span>
-                      <span className={styles.mCurrency}>{p.installments.value}</span>
-                    </div>
-                    <p className={styles.equiv}>Total de <strong>{p.installments.total}</strong></p>
-                  </div>
-                </>
-              ) : null}
-
-              {p.perks && (
-                <ul className={styles.perks}>
-                  {p.perks.map((perk) => (
-                    <li key={perk}><Gift size={15} aria-hidden="true" /> {perk}</li>
-                  ))}
-                </ul>
-              )}
-
-              <a href={REGISTER_URL} className={p.featured ? styles.cta : styles.ctaAlt}>
-                <Rocket size={17} aria-hidden="true" /> Garantir plano {p.name.toLowerCase()}
-              </a>
-            </article>
-          ))}
-        </div>
-
-        <p className={styles.note} data-reveal="fade">
-          Oferta válida até {PROMO_END_LABEL}. Plano mensal sem contrato: {PRICE_MONTHLY.full}/mês.
-          Quem já é cliente mantém o valor atual.
-        </p>
-
-        <div className={styles.included} data-reveal="up">
-          <h3 className={styles.listTitle}>Incluído em todos os planos</h3>
-          <ul className={styles.list}>
-            {BENEFITS.map((b, i) => (
-              <li key={b.text} className={b.bold ? styles.listBold : ''} data-reveal="left" data-reveal-delay={0.05 + i * 0.05}>
-                <CheckCircle2 size={18} aria-hidden="true" />
-                <span>{b.text}</span>
-              </li>
+        {/* abas de período */}
+        <div className={styles.tabsWrap} data-reveal="up" data-reveal-delay={0.15}>
+          <div className={styles.tabs} role="tablist" aria-label="Período do plano">
+            {PERIODS.map((p) => (
+              <button
+                key={p.id}
+                type="button"
+                role="tab"
+                id={`tab-${p.id}`}
+                aria-selected={p.months === months}
+                aria-controls="plano-painel"
+                className={`${styles.tab} ${p.months === months ? styles.tabOn : ''}`}
+                onClick={() => setMonths(p.months)}
+              >
+                {p.label}
+              </button>
             ))}
-          </ul>
+          </div>
+          <p className={styles.tabsNote}>
+            {hasCash
+              ? `Contrato de ${months} meses, pago mês a mês no Pix ou boleto. À vista no Pix, ${OFFER.pixDiscount}% de desconto.`
+              : 'Sem fidelidade: pague mês a mês e cancele quando quiser.'}
+          </p>
         </div>
+
+        <div className={`${styles.card} on-dark`} id="plano-painel" role="tabpanel" aria-labelledby={`tab-${period.id}`} data-reveal="up" data-reveal-delay={0.2}>
+          {period.popular && <span className={styles.popular}>Mais popular</span>}
+          <div className={styles.glow} aria-hidden="true" />
+
+          <div className={styles.left}>
+            <h3 className={styles.planName}>Completo</h3>
+            <p className={styles.planSub}>Tudo do GestProTech, para o seu escritório todo.</p>
+
+            <div className={styles.priceBlock} key={months}>
+              <div className={styles.oldRow}>
+                <s>{PRICE_LIST}</s>
+                <span className={styles.off}>-{DISCOUNT_PERCENT}%</span>
+              </div>
+              <div className={styles.priceRow}>
+                <span className={styles.currency}>R$</span>
+                <span className={styles.amount}>{FIRST_WHOLE}</span>
+                <span className={styles.cents}>{FIRST_CENTS}</span>
+              </div>
+              <p className={styles.firstLabel}>na 1ª mensalidade</p>
+              <p className={styles.after}>Depois <strong>{PRICE_NEXT}/mês</strong></p>
+
+              {hasCash && (
+                <div className={styles.cash}>
+                  <span className={styles.cashLabel}>Ou à vista no Pix</span>
+                  <span className={styles.cashValue}>{brl(q.cash)}</span>
+                  <span className={styles.save}>economize {brl(q.saving)}</span>
+                  <small>
+                    Soma das {months} mensalidades ({PRICE_FIRST} + {months - 1} x {PRICE_NEXT}) = {brl(q.sum)},
+                    menos {OFFER.pixDiscount}%.
+                  </small>
+                </div>
+              )}
+            </div>
+
+            <a href={REGISTER_URL} className={styles.cta}>
+              <Rocket size={17} aria-hidden="true" /> Garantir oferta · {TRIAL_DAYS} dias grátis
+            </a>
+            <p className={styles.foot}>Sem cartão para ativar. Oferta válida até {PROMO_END_LABEL}.</p>
+          </div>
+
+          <div className={styles.right}>
+            <h3 className={styles.listTitle}>Incluído no plano</h3>
+            <ul className={styles.list}>
+              {BENEFITS.map((b) => (
+                <li key={b.text} className={b.bold ? styles.listBold : ''}>
+                  <CheckCircle2 size={17} aria-hidden="true" />
+                  <span>{b.text}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div className={styles.contact} data-reveal="up">
+          <div>
+            <h3 className={styles.contactTitle}>Ficou com alguma dúvida?</h3>
+            <p>Fale com a gente pelo WhatsApp. Tiramos suas dúvidas sobre os planos e mostramos o sistema funcionando.</p>
+          </div>
+          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={styles.contactBtn}>
+            Falar no WhatsApp <ArrowRight size={16} aria-hidden="true" />
+          </a>
+        </div>
+
+        <p className={styles.note}>Quem já é cliente mantém o valor atual do plano.</p>
       </div>
     </section>
   );

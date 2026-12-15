@@ -11,9 +11,9 @@
   min-width: 76px;
   padding: 12px 10px 10px;
   border-radius: 14px;
-  background: linear-gradient(180deg, rgba(255, 214, 10, 0.1), rgba(255, 214, 10, 0.03));
+  background: var(--surface-1);
   border: 1px solid var(--bf-border);
-  box-shadow: 0 0 28px rgba(255, 214, 10, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  box-shadow: 0 6px 18px -12px rgba(12, 34, 48, 0.3);
 }
 
 .value {
@@ -21,9 +21,8 @@
   font-weight: 800;
   font-size: 2.1rem;
   line-height: 1;
-  color: var(--bf-500);
+  color: var(--text-bright);
   font-variant-numeric: tabular-nums;
-  text-shadow: 0 0 18px var(--bf-glow);
   animation: tick 0.45s var(--ease-out);
 }
 
@@ -46,7 +45,7 @@
   font-weight: 800;
   font-size: 1.6rem;
   line-height: 56px;
-  color: rgba(255, 214, 10, 0.45);
+  color: var(--bf-600);
 }
 
 /* ── compact ── */
