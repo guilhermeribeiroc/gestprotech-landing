@@ -14,10 +14,10 @@ const Stats: React.FC = () => {
   const num4Ref = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
-    // 1. Anima +300
+    // 1. Anima +11 mil
     const obj1 = { val: 0 };
     gsap.to(obj1, {
-      val: 850,
+      val: 11,
       scrollTrigger: {
         trigger: num1Ref.current,
         start: 'top 88%',
@@ -27,7 +27,7 @@ const Stats: React.FC = () => {
       ease: 'power2.out',
       onUpdate: () => {
         if (num1Ref.current) {
-          num1Ref.current.textContent = `+${Math.floor(obj1.val)}`;
+          num1Ref.current.textContent = `+${Math.floor(obj1.val)} mil`;
         }
       }
     });
